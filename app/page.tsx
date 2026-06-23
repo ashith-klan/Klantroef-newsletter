@@ -1,23 +1,21 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ArrowRight, 
   CheckCircle2, 
   TrendingUp, 
-  User, 
-  Mail, 
-  Sparkles, 
+  User,
+  Sparkles,
   Award, 
   Search, 
   ShieldCheck, 
   Sliders, 
   Brain,
-  ChevronRight,
-  ChevronLeft,
   Star,
   Quote,
+  Users,
   ExternalLink,
   Check,
   RefreshCw,
@@ -280,18 +278,6 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  // Testimonials carousel state + autoplay
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
-  const nextTestimonial = () => setTestimonialIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-  const prevTestimonial = () => setTestimonialIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTestimonialIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
-
   // Simulated Beehiiv Subscriber List stored locally
   const [subscribersList, setSubscribersList] = useState<any[]>([
     { email: 'nishant@startupbengaluru.in', company: 'VoltCharge SAAS', role: 'Startup Founder & CEO', date: 'Just now', origin: 'Beehiiv Segment A', interests: ['Full-Funnel Performance'] },
@@ -445,7 +431,7 @@ export default function Home() {
       </header>
 
       {/* Main Structural Area */}
-      <main className="relative z-10 flex-grow max-w-7xl w-full mx-auto px-6 py-20 md:py-32">
+      <main className="relative z-10 flex-grow max-w-7xl w-full mx-auto px-6 pt-8 md:pt-10 pb-16 md:pb-20">
         
         <AnimatePresence mode="wait">
           
@@ -457,72 +443,46 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-36"
+              className="space-y-20"
             >
               
-              {/* Giant Swiss Hero Fold */}
-              <div className="relative z-10 max-w-5xl mx-auto bg-[#FAFAF9] border border-[#E8E8E8] rounded-[32px] px-6 sm:px-12 py-16 md:py-28 overflow-hidden">
+              {/* Hero Fold — full-bleed white with light-grey pattern */}
+              <div className="relative w-screen left-1/2 -translate-x-1/2 -mt-8 md:-mt-10 bg-white overflow-hidden">
 
-                {/* Soft light wash from the top — adds depth without any visible pattern */}
+                {/* Light grey dot-grid pattern, radially masked to fade at the edges */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0"
                   style={{
-                    background:
-                      'radial-gradient(120% 90% at 50% -15%, #FFFFFF 0%, rgba(255,255,255,0) 55%)'
+                    backgroundImage: 'radial-gradient(rgba(13,13,17,0.10) 1.2px, transparent 1.2px)',
+                    backgroundSize: '22px 22px',
+                    WebkitMaskImage: 'radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 80%)',
+                    maskImage: 'radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 80%)'
                   }}
                 />
 
-                {/* Barely-there film grain — kills the flatness, reads as fine matte paper */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-multiply"
-                  style={{
-                    backgroundImage:
-                      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-                    backgroundSize: '160px 160px'
-                  }}
-                />
+                <div className="relative z-10 max-w-4xl mx-auto px-6 py-24 md:py-32 text-center space-y-8">
 
-                {/* Whisper-soft vignette to settle the edges */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background: 'radial-gradient(ellipse 95% 85% at 50% 40%, transparent 62%, rgba(13,13,17,0.03) 100%)'
-                  }}
-                />
-
-                {/* Bottom fade so the panel melts into the page */}
-                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FAFAF9] to-transparent" />
-
-                {/* Content */}
-                <div className="relative z-10 text-center space-y-12">
-
-                  {/* Spectacular Display Heading - exact requested hierarchy structure:
-                      96px font-size, 800 weight, 0.95 line height, -0.05em tracking */}
-                  <h1 className="font-sans font-black text-[#0D0D11] text-4xl sm:text-6xl md:text-8xl lg:text-[96px] leading-[0.95] tracking-[-0.05em] uppercase">
-                    Daily Marketing <br />
-                    <span className="text-[#A8A8A8] block md:inline">Insights</span> You Can <br />
-                    Use At Work.
+                  {/* Display Heading */}
+                  <h1 className="font-sans font-bold text-[#0D0D11] text-4xl sm:text-6xl md:text-7xl lg:text-[80px] leading-[1.15] tracking-[-0.03em] pb-1">
+                    Daily marketing insights<br className="hidden sm:block" /> you can use at work.
                   </h1>
 
-                  {/* Subheading with generous layout breathing room */}
-                  <p className="text-base md:text-lg text-[#4A4A4A] font-sans font-light leading-relaxed max-w-2xl mx-auto">
-                    Zero dry theory. We engineer global playbooks, index daily micro-tactics, and deploy high-conversion models straight to your terminal. Custom roadmap calculated instantly upon submission.
+                  {/* Subheading */}
+                  <p className="text-base md:text-lg text-[#4A4A4A] font-sans font-normal leading-relaxed max-w-2xl mx-auto">
+                    Zero dry theory. We engineer global playbooks, index daily micro-tactics, and deploy high-conversion models straight to your inbox — with a custom roadmap calculated instantly upon submission.
                   </p>
 
-                  {/* Subscription Capture Form - Premium rounded-[18px] styling */}
-                  <div className="space-y-3 max-w-xl mx-auto">
+                  {/* Subscription Capture — light form, dark CTA pill */}
+                  <div className="space-y-4 max-w-xl mx-auto pt-2">
                     <form
                       onSubmit={handleInitialSubmit}
                       noValidate
-                      className={`p-1 px-1 sm:p-2 bg-white border rounded-[24px] flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-[0_20px_50px_rgba(13,13,17,0.06)] focus-within:shadow-[0_20px_50px_rgba(13,13,17,0.10)] transition-all ${
+                      className={`p-2 bg-[#F7F7F5] border rounded-[18px] flex flex-col sm:flex-row items-stretch sm:items-center gap-2 transition-all ${
                         emailError ? 'border-red-400/70' : 'border-[#E8E8E8]'
                       }`}
                     >
                       <div className="flex-grow flex items-center px-4 py-3 sm:py-0">
-                        <Mail className="h-5 w-5 text-[#A8A8A8] mr-3 shrink-0" />
                         <input
                           type="email"
                           value={email}
@@ -530,28 +490,39 @@ export default function Home() {
                             setEmail(e.target.value);
                             if (emailError) setEmailError('');
                           }}
-                          placeholder="Enter your email to align..."
+                          placeholder="Enter your professional email"
                           id="hero-email-capture-input"
                           aria-invalid={!!emailError}
                           className="w-full bg-transparent focus:outline-none text-base font-sans text-[#0D0D11] placeholder-[#A8A8A8] font-normal"
                         />
                       </div>
 
-                      {/* Premium Button with Padding: 18px 32px */}
                       <button
                         type="submit"
-                        className="text-xs font-sans font-semibold tracking-[0.1em] text-white bg-[#0D0D11] rounded-[18px] px-8 py-[18px] hover:opacity-90 transition-all cursor-pointer shrink-0 uppercase"
+                        className="inline-flex items-center justify-center gap-2 text-sm font-sans font-semibold text-white bg-[#0D0D11] rounded-[12px] px-6 py-3.5 hover:opacity-90 transition-all cursor-pointer shrink-0"
                       >
                         Subscribe Free
+                        <ArrowRight className="h-4 w-4" />
                       </button>
                     </form>
 
                     {/* Inline validation message — gates the beehiiv embed */}
                     {emailError && (
-                      <p className="text-xs font-sans text-red-500 text-center sm:text-left sm:pl-5">
+                      <p className="text-xs font-sans text-red-500 text-center">
                         {emailError}
                       </p>
                     )}
+
+                    {/* Trust sub-line */}
+                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-sans text-[#A8A8A8] pt-1">
+                      <span className="inline-flex items-center gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5" /> 1-Click Unsubscribe
+                      </span>
+                      <span className="text-[#E8E8E8]">•</span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Users className="h-3.5 w-3.5" /> Join {subscribersCount.toLocaleString()}+ builders
+                      </span>
+                    </div>
                   </div>
 
                 </div>
@@ -750,94 +721,46 @@ export default function Home() {
                   </h2>
                 </div>
 
-                {/* Testimonials Carousel */}
-                <div className="relative max-w-2xl mx-auto">
-                  <div className="relative overflow-hidden rounded-[24px]">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={testimonialIndex}
-                        initial={{ opacity: 0, x: 50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -50 }}
-                        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                        className="relative bg-[#0D0D11] rounded-[24px] p-7 md:p-10 text-left overflow-hidden"
-                      >
-                        {/* Ambient glow accents */}
-                        <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-white/[0.06] blur-3xl pointer-events-none" />
-                        <div className="absolute -bottom-28 -left-20 w-56 h-56 rounded-full bg-white/[0.04] blur-3xl pointer-events-none" />
-
-                        <div className="relative z-10">
-                          <div className="flex items-center justify-between mb-5">
-                            <Quote className="h-7 w-7 text-white/15 fill-white/10" />
-                            {/* 5-star rating */}
-                            <div className="flex gap-1">
-                              {[...Array(5)].map((_, i) => (
-                                <Star key={i} className="h-3.5 w-3.5 text-white fill-white" />
-                              ))}
-                            </div>
-                          </div>
-
-                          <p className="font-serif text-lg md:text-2xl text-white leading-[1.4] font-light tracking-[-0.01em] mb-8">
-                            {TESTIMONIALS[testimonialIndex].quote}
-                          </p>
-
-                          <div className="flex items-center gap-3 pt-5 border-t border-white/10">
-                            <div className="w-10 h-10 rounded-full bg-white text-[#0D0D11] text-xs font-bold flex items-center justify-center font-sans shrink-0 ring-1 ring-white/20">
-                              {TESTIMONIALS[testimonialIndex].initials}
-                            </div>
-                            <div>
-                              <h4 className="text-xs font-bold text-white uppercase tracking-[0.04em]">
-                                {TESTIMONIALS[testimonialIndex].name}
-                              </h4>
-                              <p className="text-[10px] font-mono text-white/50 uppercase tracking-wider mt-0.5">
-                                {TESTIMONIALS[testimonialIndex].role}
-                              </p>
-                            </div>
-                          </div>
+                {/* Testimonials — static cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                  {TESTIMONIALS.slice(0, 3).map((t) => (
+                    <div
+                      key={t.name}
+                      className="bg-white border border-[#E8E8E8] rounded-[20px] p-7 md:p-8 text-left flex flex-col"
+                    >
+                      <div className="flex items-center justify-between mb-5">
+                        <Quote className="h-6 w-6 text-[#E8E8E8] fill-[#F0F0F0]" />
+                        <div className="flex gap-1">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} className="h-3.5 w-3.5 text-[#0D0D11] fill-[#0D0D11]" />
+                          ))}
                         </div>
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
+                      </div>
 
-                  {/* Carousel Controls */}
-                  <div className="flex items-center justify-between mt-8">
-                    {/* Progress dots */}
-                    <div className="flex items-center gap-2">
-                      {TESTIMONIALS.map((_, i) => (
-                        <button
-                          key={i}
-                          onClick={() => setTestimonialIndex(i)}
-                          aria-label={`Go to testimonial ${i + 1}`}
-                          className={`h-1.5 rounded-full transition-all duration-300 ${
-                            i === testimonialIndex ? 'w-8 bg-[#0D0D11]' : 'w-1.5 bg-[#E8E8E8] hover:bg-[#A8A8A8]'
-                          }`}
-                        />
-                      ))}
-                    </div>
+                      <p className="text-base md:text-lg text-[#0D0D11] leading-[1.5] font-normal mb-8 flex-grow">
+                        {t.quote}
+                      </p>
 
-                    {/* Arrows */}
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={prevTestimonial}
-                        aria-label="Previous testimonial"
-                        className="p-3 rounded-full border border-[#E8E8E8] bg-white text-[#0D0D11] hover:bg-[#0D0D11] hover:text-white hover:border-[#0D0D11] hover:scale-105 transition-all duration-300"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        onClick={nextTestimonial}
-                        aria-label="Next testimonial"
-                        className="p-3 rounded-full border border-[#E8E8E8] bg-white text-[#0D0D11] hover:bg-[#0D0D11] hover:text-white hover:border-[#0D0D11] hover:scale-105 transition-all duration-300"
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
+                      <div className="flex items-center gap-3 pt-5 border-t border-[#E8E8E8]">
+                        <div className="w-10 h-10 rounded-full bg-[#0D0D11] text-white text-xs font-bold flex items-center justify-center font-sans shrink-0">
+                          {t.initials}
+                        </div>
+                        <div>
+                          <h4 className="text-xs font-bold text-[#0D0D11] uppercase tracking-[0.04em]">
+                            {t.name}
+                          </h4>
+                          <p className="text-[10px] font-medium text-[#A8A8A8] uppercase tracking-wider mt-0.5">
+                            {t.role}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
               {/* Dynamic Feed, Search & Filtering Grid */}
-              <div className="space-y-12 border-t border-[#E8E8E8] pt-24">
+              <div className="space-y-12 border-t border-[#E8E8E8] pt-12">
                 
                 <div className="text-left space-y-8">
                   <div className="space-y-3">
@@ -1399,7 +1322,7 @@ export default function Home() {
 
         {/* Studio Specialization & Services Section (Step 0 & 1 only to maintain pristine focus) */}
         {step < 2 && (
-          <section className="mt-40 pt-20 border-t border-[#E8E8E8]" id="about-agency">
+          <section className="mt-20 pt-16 border-t border-[#E8E8E8]" id="about-agency">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start text-left">
 
               {/* Vertical Title Category */}

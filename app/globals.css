@@ -2,9 +2,9 @@
 
 @theme {
   --font-sans: var(--font-sans), ui-sans-serif, sans-serif;
-  --font-display: var(--font-display), ui-sans-serif, sans-serif;
-  --font-serif: var(--font-serif), Georgia, serif;
-  --font-mono: var(--font-mono), monospace;
+  --font-display: var(--font-sans), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-sans), ui-monospace, monospace;
 
   --color-brand-dark: #0f172a; /* slate-900 */
   --color-brand-muted: #64748b; /* slate-500 */
