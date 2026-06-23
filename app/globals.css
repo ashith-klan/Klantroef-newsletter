@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, sans-serif;
+  --font-display: var(--font-display), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-mono: var(--font-mono), monospace;
+
+  --color-brand-dark: #0f172a; /* slate-900 */
+  --color-brand-muted: #64748b; /* slate-500 */
+  --color-brand-accent: #e04b21; /* Beautiful premium Vermilion Orange from brand slides */
+  --color-brand-accent-highlight: #000000; /* Pure black contrast borders */
+  --color-brand-bg: #faf9f6; /* Premium soft off-white/ivory slide background */
+  --color-brand-card: #ffffff;
+  --color-brand-border: #000000; /* Solid sharp styling borders */
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Dotted grid pattern background from the reference images */
+.bg-dot-pattern {
+  background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+/* Custom premium card design mimicking modern high-growth SaaS layouts */
+.card-solid {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -12px rgba(224, 75, 33, 0.08), 0 1px 3px rgba(15, 23, 42, 0.02);
+  border-color: rgba(224, 75, 33, 0.3);
+}
+
+/* Custom shadow classes for Premium SaaS interface */
+.shadow-custom {
+  box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.02);
+}
+
+.border-soft {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* Custom scrollbar and subtle gradient animations */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e04b21;
+}

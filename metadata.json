@@ -1,0 +1,6 @@
+{
+  "name": "Klantroef Newsletter",
+  "description": "High-converting growth marketing newsletter subscription platform by Klantroef",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
